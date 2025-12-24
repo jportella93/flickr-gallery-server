@@ -7,6 +7,17 @@
 
 This is the server implementation for [flickr gallery](https://github.com/jportella93/flickr-gallery). It's main purpouse is to consume the flickr api and serve this information to the client.
 
+## Deployment (Render)
+
+- **Service type**: Web Service
+- **Build command**: `yarn install`
+- **Start command**: `yarn start`
+- **Environment variables**:
+  - **FLICKR_KEY**: required (your Flickr API key)
+  - **PORT**: provided by Render automatically
+  - **HOST**: optional (defaults to `0.0.0.0`)
+- **Health check path**: `/healthz`
+
 
 
 ## Getting started
@@ -41,6 +52,12 @@ $ npm start
 ````
 
 **5.** Go to the [client](https://github.com/jportella93/flickr-gallery) and follow the getting started.
+
+## API
+
+- `GET /healthz`: basic health check
+- `GET /pictures`: returns recent Flickr images + sizes + owner profile
+  - Optional query param: `per_page` (1-50, default 30)
 
 
 
